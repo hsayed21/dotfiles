@@ -17,9 +17,10 @@ if ($isInteractiveConsole) {
 ################################################################################
 
 # Import-Module "oh-my-posh";
-Import-Module "posh-git";
+# posh-git takes ~1.7s to import; load it once the prompt is idle (only its git tab-completion is used, the prompt is oh-my-posh)
+$null = Register-EngineEvent -SourceIdentifier PowerShell.OnIdle -MaxTriggerCount 1 -Action { Import-Module "posh-git" -Global }
 # Import-Module "Terminal-Icons";
-Import-Module "PSReadLine";
+# PSReadLine is auto-loaded by interactive consoles
 # Set-PoshPrompt -Theme "$Env:LOCALAPPDATA\kali.theme.json";
 
 if ($isInteractiveConsole) {
